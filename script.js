@@ -17,8 +17,12 @@ var form = document.getElementById("contactForm");
 
 function initLoader() {
   function done() {
-    if (loader) loader.classList.add("hide");
     document.body.classList.add("is-ready");
+    if (!loader) return;
+    loader.classList.add("hide");
+    window.setTimeout(function () {
+      if (loader.parentNode) loader.remove();
+    }, reducedMotion ? 0 : 500);
   }
 
   if (reducedMotion) {
@@ -26,7 +30,7 @@ function initLoader() {
     return;
   }
 
-  window.setTimeout(done, 900);
+  window.setTimeout(done, 700);
 }
 
 function initYear() {
@@ -319,6 +323,9 @@ function initForm() {
   function setStatus(type, message) {
     status.className = "form-status is-" + type;
     status.textContent = message;
+    if (type === "success" || type === "error") {
+      status.focus();
+    }
   }
 
   function setLoading(isLoading) {
@@ -358,7 +365,7 @@ function initForm() {
 
     sending = true;
     setLoading(true);
-    clearStatus();
+    setStatus("sending", "Sending your message…");
 
     var payload = {
       name: fields[0].input.value.trim(),
@@ -375,7 +382,7 @@ function initForm() {
       fields.forEach(function (field) {
         showError(field, "");
       });
-      setStatus("success", "Message sent. Thank you — I'll get back to you.");
+      setStatus("success", "Message sent. Thank you — I'll get back to you by email.");
     }).catch(function (error) {
       console.error(error);
       setStatus("error", "Message could not be sent. Please try again.");
