@@ -989,8 +989,9 @@ button.btn {
   z-index: 2;
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
   align-items: stretch;
-  gap: 0.85rem;
+  gap: 1.15rem;
   width: 100%;
   margin-top: 1.5rem;
 }
@@ -999,25 +1000,46 @@ button.btn {
   position: relative;
   z-index: 2;
   display: inline-flex;
+  align-self: stretch;
   width: 100%;
   min-height: 3.35rem;
   padding-inline: 1.35rem;
-  background: #25d366;
-  color: #06210f;
+  background: var(--text);
+  color: #141414;
   font-size: 1.02rem;
-  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.18);
+  box-shadow: none;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .btn-whatsapp svg {
   width: 1.25rem;
   height: 1.25rem;
   flex: none;
+  fill: currentColor;
+}
+
+.btn-whatsapp svg path {
+  fill: currentColor;
+}
+
+.btn-whatsapp:focus-visible,
+.btn-whatsapp:active {
+  background: #25D366;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
+}
+
+.btn-whatsapp:active {
+  transform: translateY(1px);
 }
 
 .contact-phone {
   display: inline-flex;
+  align-self: stretch;
   align-items: center;
+  justify-content: flex-start;
   gap: 0.75rem;
+  width: 100%;
   min-height: 3rem;
   padding: 0.55rem 0.9rem 0.55rem 0.75rem;
   border: 1px solid var(--line);
@@ -1057,7 +1079,9 @@ button.btn {
 
 @media (hover: hover) and (pointer: fine) {
   .btn-whatsapp:hover {
-    background: #3adf74;
+    background: #25D366;
+    color: #fff;
+    box-shadow: 0 12px 32px rgba(37, 211, 102, 0.42);
     transform: translateY(-2px);
   }
 
